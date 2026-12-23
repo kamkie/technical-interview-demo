@@ -153,6 +153,17 @@ dependencyManagement {
 
 dependencies {
     components {
+        // Spotless resolves its formatters separately from the application dependency graph.
+        mapOf(
+            "com.google.googlejavaformat:google-java-format" to "com.google.guava:guava:33.8.0-jre",
+            "com.pinterest.ktlint:ktlint-cli" to "ch.qos.logback:logback-classic:1.6.8",
+        ).forEach { (formatter, dependency) ->
+            withModule(formatter) {
+                allVariants {
+                    withDependencyConstraints { add(dependency) }
+                }
+            }
+        }
         withModule("org.asciidoctor:asciidoctorj") {
             allVariants {
                 withDependencies {
@@ -572,7 +583,7 @@ spotless {
         // com.palantir.java-format-spotless contributes the Java formatter step for this target.
         target("src/**/*.java", "buildSrc/src/**/*.java")
         importOrder("", "javax", "java", "\\#")
-        removeUnusedImports("cleanthat-javaparser-unnecessaryimport")
+        removeUnusedImports()
     }
 
     kotlin {
