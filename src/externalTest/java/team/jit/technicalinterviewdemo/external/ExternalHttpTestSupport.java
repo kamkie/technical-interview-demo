@@ -105,15 +105,14 @@ abstract class ExternalHttpTestSupport {
             builder.header("Cookie", cookieHeader(cookies));
         }
 
-        HttpRequest request =
-                switch (method) {
-                    case "GET" -> builder.GET().build();
-                    case "PUT" ->
-                        builder.header("Content-Type", "application/json")
-                                .PUT(HttpRequest.BodyPublishers.ofString(body == null ? "" : body))
-                                .build();
-                    default -> throw new IllegalArgumentException("Unsupported HTTP method: " + method);
-                };
+        HttpRequest request = switch (method) {
+            case "GET" -> builder.GET().build();
+            case "PUT" ->
+                builder.header("Content-Type", "application/json")
+                        .PUT(HttpRequest.BodyPublishers.ofString(body == null ? "" : body))
+                        .build();
+            default -> throw new IllegalArgumentException("Unsupported HTTP method: " + method);
+        };
         return HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     }
 
