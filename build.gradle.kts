@@ -56,7 +56,7 @@ val findSecBugsVersion = "1.14.0"
 val pmdVersion = "7.30.0"
 val spotbugsVersion = "4.10.5"
 val gradleWrapperVersion = "9.9.4"
-val springdocVersion = "3.3.0"
+val springdocVersion = "3.3.1"
 val postgresqlVersion = "42.7.15"
 val nettyVersion = "4.2.22.Final"
 val tomcatVersion = "11.0.30"
@@ -156,7 +156,7 @@ dependencies {
         // Spotless resolves its formatters separately from the application dependency graph.
         mapOf(
             "com.google.googlejavaformat:google-java-format" to "com.google.guava:guava:33.8.0-jre",
-            "com.pinterest.ktlint:ktlint-cli" to "ch.qos.logback:logback-classic:1.6.8",
+            "com.pinterest.ktlint:ktlint-cli" to "ch.qos.logback:logback-classic:1.6.10",
         ).forEach { (formatter, dependency) ->
             withModule(formatter) {
                 allVariants {
